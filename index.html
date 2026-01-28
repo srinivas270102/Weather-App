@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India States Weather Report</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <i class="fas fa-flag"></i>
+                India States Weather Report
+                <i class="fas fa-temperature-high"></i>
+            </h1>
+            <p>Real-time weather information for all Indian states and union territories. Get current conditions, forecasts, and alerts.</p>
+        </header>
+
+        <div class="app-controls">
+            <div class="state-selector">
+                <label for="stateSelect"><i class="fas fa-map-marker-alt"></i> Select an Indian State/UT</label>
+                <select id="stateSelect">
+                    <option value="maharashtra">Maharashtra</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="karnataka">Karnataka</option>
+                    <option value="tamilnadu">Tamil Nadu</option>
+                    <option value="kerala">Kerala</option>
+                    <option value="uttarpradesh">Uttar Pradesh</option>
+                    <option value="gujarat">Gujarat</option>
+                    <option value="rajasthan">Rajasthan</option>
+                    <option value="westbengal">West Bengal</option>
+                    <option value="madhyapradesh">Madhya Pradesh</option>
+                    <option value="bihar">Bihar</option>
+                    <option value="andhrapradesh">Andhra Pradesh</option>
+                    <option value="telangana">Telangana</option>
+                    <option value="punjab">Punjab</option>
+                    <option value="haryana">Haryana</option>
+                    <option value="odisha">Odisha</option>
+                    <option value="jammukashmir">Jammu & Kashmir</option>
+                    <option value="uttarakhand">Uttarakhand</option>
+                    <option value="himachalpradesh">Himachal Pradesh</option>
+                    <option value="assam">Assam</option>
+                    <option value="chhattisgarh">Chhattisgarh</option>
+                    <option value="jharkhand">Jharkhand</option>
+                </select>
+            </div>
+            
+            <div class="last-updated">
+                <p><i class="fas fa-sync-alt"></i> <span id="updateStatus">Updated just now</span></p>
+                <p><small>Next update in <span id="nextUpdate">2:00</span> minutes</small></p>
+            </div>
+        </div>
+
+        <div class="app-container">
+            <div class="current-weather-card">
+                <div class="current-weather">
+                    <div class="weather-icon" id="weatherIcon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="temperature">
+                        <span id="temperature">32</span>°C
+                    </div>
+                    <div class="weather-condition" id="weatherCondition">Sunny</div>
+                    <div class="location-info">
+                        <h2 id="stateName">Maharashtra</h2>
+                        <div class="date-time" id="dateTime">Monday, 15 May 2023 | 14:30 PM</div>
+                        <div class="state-capital" id="stateCapital">Capital: Mumbai</div>
+                        <div id="aqiIndicator" class="aqi-indicator aqi-moderate">AQI: 125 (Moderate)</div>
+                    </div>
+                </div>
+
+                <div class="weather-details-grid">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Wind Speed</h3>
+                            <p id="windSpeed">15 km/h</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Humidity</h3>
+                            <p id="humidity">65%</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Feels Like</h3>
+                            <p id="feelsLike">35°C</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Pressure</h3>
+                            <p id="pressure">1012 hPa</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Rainfall</h3>
+                            <p id="rainfall">0 mm</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Visibility</h3>
+                            <p id="visibility">10 km</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="states-weather-container">
+                <h2><i class="fas fa-map-marked-alt"></i> All States Weather</h2>
+                <div class="states-grid" id="statesGrid">
+                    <!-- State cards will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <div class="forecast-container">
+            <h2><i class="fas fa-calendar-alt"></i> 7-Day Forecast for <span id="forecastStateName">Maharashtra</span></h2>
+            <div class="forecast-days" id="forecastDays">
+                <!-- Forecast days will be inserted here by JavaScript -->
+            </div>
+        </div>
+
+        <div class="weather-alerts" id="weatherAlerts">
+            <h3><i class="fas fa-exclamation-triangle"></i> Weather Alerts</h3>
+            <p id="alertText">No severe weather alerts for this region.</p>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-flag"></i> India Weather Service
+                </div>
+                <div class="footer-info">
+                    <p>Real-time weather data for Indian states | Simulated for demonstration</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-satellite"></i> IMD Data</a>
+                    <a href="#"><i class="fas fa-map"></i> State Maps</a>
+                    <a href="#"><i class="fas fa-history"></i> Historical Data</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
